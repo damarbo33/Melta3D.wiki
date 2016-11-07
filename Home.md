@@ -1,4 +1,4 @@
-#Learnopengl
+#Melta3D
 This is a 3d motor made for educational purposes following the excelent tutorials found in the following pages:
 - [http://www.opengl-tutorial.org/](http://www.opengl-tutorial.org/)
 - [http://www.learnopengl.com/](http://www.learnopengl.com/)
