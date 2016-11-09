@@ -7,7 +7,14 @@ This is a 3d motor made for educational purposes following the excelent tutorial
 
 #Dependencies
 
-* [assimp-3.3.1](https://github.com/assimp/assimp/releases/tag/v3.3.1/): Portable Open Source library to import various well-known 3D model formats in a uniform manner
+* [assimp-3.3.1](https://github.com/assimp/assimp/releases/tag/v3.3.1/): Portable Open Source library to import various well-known 3D model formats in a uniform manner. 
+If you want compile in mingw32 you must make some changes. This is not necessary in mingw64. To create configuration with cmake you must modify the following:
+ - Before to run cmake, go to **CMakeList.txt**, this document is next to main.cpp and change **`-std=c++11`** with **`-std=gnu++11`**
+ - Edit StringUtils.h and add:
+     **`#include <stdlib.h>`**
+ - EditColladaExporter.h and ColladaExporter.cpp to add:
+     **`#include "StringUtils.h"` and replace `std::to_string` to `to_string`
+ - glTFAsset.inl replace `std::to_string` to `to_string`
 * [bullet3-2.85.1](https://github.com/bulletphysics/bullet3/archive/2.85.1.zip): Real-time collision detection and multi-physics simulation for games, visual effects, robotics etc.
 * [glew-2.0.0](https://sourceforge.net/projects/glew/files/glew/2.0.0/): Provides efficient run-time mechanisms for determining which OpenGL extensions are supported on the target platform
 * [glfw-3.2.1](https://github.com/glfw/glfw/releases/download/3.2.1/glfw-3.2.1.zip): Is an Open Source, multi-platform library for OpenGL, OpenGL ES and Vulkan development on the desktop. It provides a simple API for creating windows, contexts and surfaces, receiving input and events.
